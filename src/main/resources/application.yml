@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: perks-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/perks}
+    username: ${DATABASE_USER:perks}
+    password: ${DATABASE_PASSWORD:perks}
+  jpa:
+    hibernate:
+      ddl-auto: update          # dev convenience; switch to Flyway/Liquibase for prod
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+perks:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789-abcdefghijklmnopqrstuvwxyz}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}   # 24h
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

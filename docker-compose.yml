@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: perks
+      POSTGRES_USER: perks
+      POSTGRES_PASSWORD: perks
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U perks"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/perks
+      DATABASE_USER: perks
+      DATABASE_PASSWORD: perks
+      JWT_SECRET: change-me-in-prod-please-use-a-long-random-value-0123456789
+    ports:
+      - "8080:8080"
+    platform: linux/amd64
+
+volumes:
+  pgdata:
